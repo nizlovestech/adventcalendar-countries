@@ -1,0 +1,145 @@
+<!doctype html><html>
+  <head>
+    <meta charset=utf8>
+    <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+    </style>
+    </head>
+    <body>
+<title>Random Facts Advent Calendar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: heading + legend, one reading panel for the open door, then a 24-door grid tinted by continent. */
+:root {
+  --bg: #EDF0EE; --surface: #FFFFFF; --fg: #12303A; --muted: #4C666E; --line: #CBD5D3;
+  --asia-tint: #CFE6E7; --asia-strong: #17606A;
+  --africa-tint: #F2E0B8; --africa-strong: #7A4F00;
+  --locked: #E1E5E3; --focus: #12303A;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1D22; --surface: #162A31; --fg: #E6EFEE; --muted: #9DB4B8; --line: #2B434B;
+  --asia-tint: #1D4A50; --asia-strong: #7FD0D8; --africa-tint: #4A3A12; --africa-strong: #E8B84F;
+  --locked: #1A2A2F; --focus: #E6EFEE; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E1D22; --surface: #162A31; --fg: #E6EFEE; --muted: #9DB4B8; --line: #2B434B;
+  --asia-tint: #1D4A50; --asia-strong: #7FD0D8; --africa-tint: #4A3A12; --africa-strong: #E8B84F;
+  --locked: #1A2A2F; --focus: #E6EFEE; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body);
+  padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 880px; margin: 0 auto; }
+h1 { font: 800 clamp(2.2rem, 7vw, 3.6rem)/1 var(--display); margin: 0 0 10px; letter-spacing: -0.02em; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 52ch; margin: 0 0 18px; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; font-size: 14px; font-weight: 600; }
+.legend span { padding: 4px 12px; border-radius: 4px; }
+.legend .a { background: var(--asia-tint); color: var(--asia-strong); }
+.legend .f { background: var(--africa-tint); color: var(--africa-strong); }
+#panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 24px; margin-bottom: 28px; min-height: 190px; }
+#panel .day { font: 800 3.4rem/1 var(--display); }
+#panel .meta { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+#panel .region { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+#panel .region.Asia { color: var(--asia-strong); } #panel .region.Africa { color: var(--africa-strong); }
+#panel h2 { font: 600 1.6rem/1.2 var(--display); margin: 0; }
+#panel p { margin: 8px 0 0; max-width: 62ch; }
+#panel .dig { color: var(--muted); font-size: 15px; }
+.tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+.tools button { font: 600 14px var(--body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.tools button:hover { background: var(--surface); }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.door { min-width: 0; aspect-ratio: 1; border: 1px solid transparent; border-radius: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; padding: 10px 12px; color: var(--fg); font: 600 13px/1.25 var(--body); }
+.door .n { font: 800 2rem/1 var(--display); }
+.door.Asia { background: var(--asia-tint); } .door.Africa { background: var(--africa-tint); }
+.door.opened { background: var(--surface); border-color: var(--line); }
+.door.opened.Asia .n { color: var(--asia-strong); } .door.opened.Africa .n { color: var(--africa-strong); }
+.door:disabled { background: var(--locked); color: var(--muted); cursor: not-allowed; }
+.door:not(:disabled):hover { transform: translateY(-2px); }
+.door.current { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.door { transition: transform .15s; }
+@media (prefers-reduced-motion: reduce) { .door { transition: none; } .door:not(:disabled):hover { transform: none; } }
+footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
+</style>
+<div class="wrap">
+  <h1>Atlas Advent</h1>
+  <p class="sub">Twenty-four doors, twenty-four places. One short fact a day from Asia and Africa. Keep going! Happy Adventing.</p>
+  <div class="legend"><span class="a">Asia</span><span class="f">Africa</span></div>
+  <section id="panel" aria-live="polite"></section>
+  <!-- <div class="tools"><span id="status"></span><button id="peek" type="button" aria-pressed="false">Peek at every door</button></div> -->
+  <div id="grid"></div>
+  <footer>Facts are round figures and widely reported records. Look them up for the latest numbers.</footer>
+</div>
+<script>
+var D = [
+["Japan","Asia","The country has more than 14,000 islands, according to a 2023 recount. Earlier official counts listed about 6,850, because the old method skipped smaller ones.","How do surveyors decide what counts as an island?"],
+["Ethiopia","Africa","Ethiopia keeps its own calendar with 13 months: twelve of 30 days and a short one of five or six. Its year runs roughly seven to eight years behind the Gregorian one.","When does Ethiopian New Year fall?"],
+["Bhutan","Asia","Bhutan measures progress with Gross National Happiness alongside income. Its forests absorb more carbon dioxide than the country emits.","What are the four pillars of Gross National Happiness?"],
+["Madagascar","Africa","More than 100 kinds of lemur live naturally only on this island. About 90 percent of its wildlife is found nowhere else.","Why did so many species evolve in isolation here?"],
+["Mongolia","Asia","It is one of the least crowded countries on Earth, with about 3.5 million people. Roughly half of them live in the capital, Ulaanbaatar.","What does a ger, the traditional round tent, look like inside?"],
+["Morocco","Africa","The University of al-Qarawiyyin in Fez was founded in 859 by Fatima al-Fihri. Guinness World Records lists it as the oldest continually operating degree-granting university.","Who was Fatima al-Fihri?"],
+["Maldives","Asia","The highest natural point in the Maldives is only about 2.4 metres above sea level, the lowest of any country.","What is the country doing about rising seas?"],
+["Rwanda","Africa","Women hold more than 60 percent of the seats in Rwanda's lower house of parliament, among the highest shares in the world.","When did the quota system begin?"],
+["Kazakhstan","Asia","Baikonur Cosmodrome sits on Kazakh steppe. Yuri Gagarin launched from there in 1961, and it is still a working spaceport.","Why was the site chosen in the 1950s?"],
+["Botswana","Africa","The Okavango River never reaches the sea. It spreads into the Kalahari and forms a delta that floods most in the dry season.","Why does the flood arrive months after the rain?"],
+["Vietnam","Asia","Vietnam is the world's second-largest coffee exporter, after Brazil, and mostly grows the robusta bean.","What is egg coffee, and where did it start?"],
+["Namibia","Africa","The Namib Desert is often called the oldest desert in the world, and has been dry for tens of millions of years.","How do beetles there drink from fog?"],
+["South Korea","Asia","King Sejong the Great had the Korean alphabet, Hangul, created in the 1440s. It was designed so ordinary people could learn to read quickly.","How do the consonant shapes mimic the mouth?"],
+["Tanzania","Africa","Mount Kilimanjaro rises 5,895 metres, the tallest free-standing mountain on Earth, meaning it is not part of a range.","What lives on each climate zone as you climb?"],
+["Nepal","Asia","Nepal's flag is the only national flag that is not a rectangle. It is two stacked pennants.","What do the sun and moon on it stand for?"],
+["Senegal","Africa","Lake Retba, near Dakar, can turn pink. Salt-loving algae give it the colour, and workers harvest salt by hand.","Why does the colour change through the day?"],
+["Indonesia","Asia","Indonesia is made up of more than 17,000 islands and stretches across three time zones.","Which islands are home to the most people?"],
+["Mauritius","Africa","The dodo lived only on Mauritius and was gone within roughly a century of sailors arriving in the late 1500s.","What do scientists now know about how it looked?"],
+["Philippines","Asia","Christmas songs start playing in September in the Philippines, which has one of the longest festive seasons anywhere. Star lanterns called parols hang in windows.","How are the giant lanterns of San Fernando made?"],
+["Egypt","Africa","The Great Pyramid of Giza was the tallest human-made structure on Earth for around 3,800 years.","What topped it, and how tall was it then?"],
+["India","Asia","A floating post office sits on Dal Lake in Srinagar. Letters there carry a special postmark.","What else floats on Dal Lake?"],
+["Algeria","Africa","Algeria is the largest country in Africa by area, and the Sahara covers most of its south.","How does the Tassili n'Ajjer rock art tell us the desert was once green?"],
+["Sri Lanka","Asia","The Sri Maha Bodhi tree in Anuradhapura was planted in 288 BCE. It is considered the oldest tree planted by people with a known date.","How do people care for a tree that old?"],
+["Mali","Africa","The Great Mosque of Djenné is the largest mud-brick building in the world. The community replasters it each year in a festival.","What is the mud mixture made of?"]
+];
+var grid = document.getElementById("grid"), panel = document.getElementById("panel"),
+    statusEl = document.getElementById("status"), peek = document.getElementById("peek");
+var now = new Date(), inDec = now.getMonth() === 11, today = inDec ? Math.min(now.getDate(), 24) : 24, peeking = false, current = 0;
+var opened = {};
+try { opened = JSON.parse(localStorage.getItem("atlas-opened") || "{}"); } catch (e) {}
+function save() { try { localStorage.setItem("atlas-opened", JSON.stringify(opened)); } catch (e) {} }
+function show(i) {
+  current = i; opened[i + 1] = 1; save();
+  var d = D[i];
+  panel.innerHTML = "";
+  var meta = document.createElement("div"); meta.className = "meta";
+  var n = document.createElement("span"); n.className = "day"; n.textContent = i + 1;
+  var r = document.createElement("span"); r.className = "region " + d[1]; r.textContent = d[1];
+  meta.append(n, r);
+  var h = document.createElement("h2"); h.textContent = d[0];
+  var p = document.createElement("p"); p.textContent = d[2];
+  var q = document.createElement("p"); q.className = "dig"; q.textContent = "Look up next: " + d[3];
+  panel.append(meta, h, p, q);
+  render();
+}
+function render() {
+  grid.innerHTML = "";
+  var count = 0;
+  D.forEach(function (d, i) {
+    var day = i + 1, locked = !peeking && day > today, b = document.createElement("button");
+    b.type = "button"; b.disabled = locked;
+    b.className = "door " + d[1] + (opened[day] ? " opened" : "") + (i === current ? " current" : "");
+    b.setAttribute("aria-label", locked ? "Door " + day + ", opens December " + day : "Door " + day + (opened[day] ? ", " + d[0] : ""));
+    var n = document.createElement("span"); n.className = "n"; n.textContent = day;
+    var t = document.createElement("span"); t.textContent = locked ? "Dec " + day : (opened[day] ? d[0] : "Open");
+    b.append(n, t);
+    if (!locked) b.addEventListener("click", function () { show(i); });
+    if (opened[day]) count++;
+    grid.appendChild(b);
+  });
+  statusEl.textContent = count + " of 24 doors opened";
+}
+peek.addEventListener("click", function () {
+  peeking = !peeking; peek.setAttribute("aria-pressed", peeking);
+  peek.textContent = peeking ? "Lock future doors" : "Peek at every door"; render();
+});
+if (inDec && today < 24) {} else { peek.hidden = true; }
+show(Math.min(today, 24) - 1);
+</script>
+
+</body></html>
