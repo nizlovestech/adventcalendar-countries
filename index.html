@@ -1,35 +1,41 @@
-<!doctype html><html>
-  <head>
-    <meta charset=utf8>
-    <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-    </style>
-    </head>
-    <body>
 <title>Random Facts Advent Calendar</title>
+ <meta charset="UTF-8">
+  <meta name="description" content="2026 Random Facts Advent Calendar for the curious minds.">
+  <meta name="author" content="Nizza S">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 /* Layout: heading + legend, one reading panel for the open door, then a 24-door grid tinted by continent. */
 :root {
-  --bg: #EDF0EE; --surface: #FFFFFF; --fg: #12303A; --muted: #4C666E; --line: #CBD5D3;
-  --asia-tint: #CFE6E7; --asia-strong: #17606A;
-  --africa-tint: #F2E0B8; --africa-strong: #7A4F00;
-  --locked: #E1E5E3; --focus: #12303A;
+  --bg: #EEF6EA; --surface: #FFFFFF; --fg: #12301C; --muted: #4B6552; --line: #C5D9BE;
+  --asia-tint: #BDE5A3; --asia-strong: #1F6B2A;
+  --africa-tint: #FFD2A0; --africa-strong: #A84A00;
+  --locked: #DDE7D8; --focus: #12301C;
   --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0E1D22; --surface: #162A31; --fg: #E6EFEE; --muted: #9DB4B8; --line: #2B434B;
-  --asia-tint: #1D4A50; --asia-strong: #7FD0D8; --africa-tint: #4A3A12; --africa-strong: #E8B84F;
-  --locked: #1A2A2F; --focus: #E6EFEE; color-scheme: dark; } }
+  --bg: #0F2014; --surface: #172E1D; --fg: #E8F5E4; --muted: #A4C2A9; --line: #2C4A33;
+  --asia-tint: #2B5E2E; --asia-strong: #8FE07F; --africa-tint: #6B3A0C; --africa-strong: #FFA94D;
+  --locked: #1A3021; --focus: #E8F5E4; color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0E1D22; --surface: #162A31; --fg: #E6EFEE; --muted: #9DB4B8; --line: #2B434B;
-  --asia-tint: #1D4A50; --asia-strong: #7FD0D8; --africa-tint: #4A3A12; --africa-strong: #E8B84F;
-  --locked: #1A2A2F; --focus: #E6EFEE; color-scheme: dark; }
+  --bg: #0F2014; --surface: #172E1D; --fg: #E8F5E4; --muted: #A4C2A9; --line: #2C4A33;
+  --asia-tint: #2B5E2E; --asia-strong: #8FE07F; --africa-tint: #6B3A0C; --africa-strong: #FFA94D;
+  --locked: #1A3021; --focus: #E8F5E4; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body);
   padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .wrap { max-width: 880px; margin: 0 auto; }
+.stickers { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+.stickers svg { width: 64px; height: 64px; filter: drop-shadow(0 2px 0 var(--line)); }
+.stickers svg:nth-child(1) { transform: rotate(-8deg); } .stickers svg:nth-child(2) { transform: rotate(6deg); }
+.stickers svg:nth-child(3) { transform: rotate(-4deg); } .stickers svg:nth-child(4) { transform: rotate(9deg); }
+.stickers svg:nth-child(5) { transform: rotate(-6deg); }
+.st-paper { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.st-g { fill: var(--asia-tint); stroke: var(--asia-strong); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.st-o { fill: var(--africa-tint); stroke: var(--africa-strong); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.st-gl { fill: none; stroke: var(--asia-strong); stroke-width: 2.5; stroke-linecap: round; }
+.st-ol { fill: none; stroke: var(--africa-strong); stroke-width: 2.5; stroke-linecap: round; }
 h1 { font: 800 clamp(2.2rem, 7vw, 3.6rem)/1 var(--display); margin: 0 0 10px; letter-spacing: -0.02em; text-wrap: balance; }
 .sub { color: var(--muted); max-width: 52ch; margin: 0 0 18px; }
 .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; font-size: 14px; font-weight: 600; }
@@ -45,11 +51,9 @@ h1 { font: 800 clamp(2.2rem, 7vw, 3.6rem)/1 var(--display); margin: 0 0 10px; le
 #panel p { margin: 8px 0 0; max-width: 62ch; }
 #panel .dig { color: var(--muted); font-size: 15px; }
 .tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; color: var(--muted); font-size: 14px; }
-.tools button { font: 600 14px var(--body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
-.tools button:hover { background: var(--surface); }
 #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
-.door { min-width: 0; aspect-ratio: 1; border: 1px solid transparent; border-radius: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; padding: 10px 12px; color: var(--fg); font: 600 13px/1.25 var(--body); }
-.door .n { font: 800 2rem/1 var(--display); }
+.door { min-width: 0; aspect-ratio: 1; border: 2px solid transparent; border-radius: 50%; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; text-align: center; padding: 8px; color: var(--fg); font: 600 11px/1.15 var(--body); overflow-wrap: anywhere; }
+.door .n { font: 800 1.9rem/1 var(--display); }
 .door.Asia { background: var(--asia-tint); } .door.Africa { background: var(--africa-tint); }
 .door.opened { background: var(--surface); border-color: var(--line); }
 .door.opened.Asia .n { color: var(--asia-strong); } .door.opened.Africa .n { color: var(--africa-strong); }
@@ -62,12 +66,20 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
 </style>
 <div class="wrap">
-  <h1>Atlas Advent</h1>
-  <p class="sub">Twenty-four doors, twenty-four places. One short fact a day from Asia and Africa. Keep going! Happy Adventing.</p>
+  <div class="stickers" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><circle class="st-paper" cx="32" cy="32" r="30"/><circle class="st-g" cx="32" cy="32" r="19"/><ellipse class="st-gl" cx="32" cy="32" rx="8" ry="19"/><path class="st-gl" d="M13 32h38M16 22h32M16 42h32"/></svg>
+    <svg viewBox="0 0 64 64"><circle class="st-paper" cx="32" cy="32" r="30"/><circle class="st-o" cx="32" cy="32" r="10"/><path class="st-ol" d="M32 9v8M32 47v8M9 32h8M47 32h8M16 16l5 5M43 43l5 5M16 48l5-5M43 21l5-5"/></svg>
+    <svg viewBox="0 0 64 64"><circle class="st-paper" cx="32" cy="32" r="30"/><circle class="st-gl" cx="32" cy="32" r="20"/><path class="st-o" d="M32 14l6 18-6 18-6-18z"/><path class="st-g" d="M32 14l6 18h-12z"/></svg>
+    <svg viewBox="0 0 64 64"><circle class="st-paper" cx="32" cy="32" r="30"/><path class="st-g" d="M18 46C16 28 28 16 46 16c2 18-8 30-28 30z"/><path class="st-gl" d="M18 46l16-16"/></svg>
+    <svg viewBox="0 0 64 64"><circle class="st-paper" cx="32" cy="32" r="30"/><path class="st-g" d="M10 48l16-26 16 26z"/><path class="st-o" d="M28 48l14-20 14 20z"/></svg>
+  </div>
+  <h1>Random Facts Advent Calendar</h1>
+  <p class="sub">Twenty-four doors, twenty-four places. One short fact a day from Asia and Africa, with a thread to pull if you want to keep going.</p>
   <div class="legend"><span class="a">Asia</span><span class="f">Africa</span></div>
   <section id="panel" aria-live="polite"></section>
+  <div class="tools"><span id="status"></span></div>
   <div id="grid"></div>
-  <footer>Facts are round figures and widely reported records. Look them up for the latest numbers.</footer>
+  <footer>Disclaimer:Facts are round figures and widely reported records. Look them up for the latest numbers. Happy Adventing!</footer>
 </div>
 <script>
 var D = [
@@ -96,7 +108,8 @@ var D = [
 ["Sri Lanka","Asia","The Sri Maha Bodhi tree in Anuradhapura was planted in 288 BCE. It is considered the oldest tree planted by people with a known date.","How do people care for a tree that old?"],
 ["Mali","Africa","The Great Mosque of Djenné is the largest mud-brick building in the world. The community replasters it each year in a festival.","What is the mud mixture made of?"]
 ];
-var grid = document.getElementById("grid"), panel = document.getElementById("panel");
+var grid = document.getElementById("grid"), panel = document.getElementById("panel"),
+    statusEl = document.getElementById("status");
 var now = new Date(), inDec = now.getMonth() === 11, today = inDec ? Math.min(now.getDate(), 24) : 24, current = 0;
 var opened = {};
 try { opened = JSON.parse(localStorage.getItem("atlas-opened") || "{}"); } catch (e) {}
@@ -117,6 +130,7 @@ function show(i) {
 }
 function render() {
   grid.innerHTML = "";
+  var count = 0;
   D.forEach(function (d, i) {
     var day = i + 1, locked = day > today, b = document.createElement("button");
     b.type = "button"; b.disabled = locked;
@@ -126,10 +140,10 @@ function render() {
     var t = document.createElement("span"); t.textContent = locked ? "Dec " + day : (opened[day] ? d[0] : "Open");
     b.append(n, t);
     if (!locked) b.addEventListener("click", function () { show(i); });
+    if (opened[day]) count++;
     grid.appendChild(b);
   });
+  statusEl.textContent = count + " of 24 doors opened";
 }
 show(Math.min(today, 24) - 1);
 </script>
-
-</body></html>
