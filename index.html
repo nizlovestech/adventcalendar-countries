@@ -66,7 +66,6 @@ footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
   <p class="sub">Twenty-four doors, twenty-four places. One short fact a day from Asia and Africa. Keep going! Happy Adventing.</p>
   <div class="legend"><span class="a">Asia</span><span class="f">Africa</span></div>
   <section id="panel" aria-live="polite"></section>
-  <!-- <div class="tools"><span id="status"></span><button id="peek" type="button" aria-pressed="false">Peek at every door</button></div> -->
   <div id="grid"></div>
   <footer>Facts are round figures and widely reported records. Look them up for the latest numbers.</footer>
 </div>
@@ -97,9 +96,8 @@ var D = [
 ["Sri Lanka","Asia","The Sri Maha Bodhi tree in Anuradhapura was planted in 288 BCE. It is considered the oldest tree planted by people with a known date.","How do people care for a tree that old?"],
 ["Mali","Africa","The Great Mosque of Djenné is the largest mud-brick building in the world. The community replasters it each year in a festival.","What is the mud mixture made of?"]
 ];
-var grid = document.getElementById("grid"), panel = document.getElementById("panel"),
-    statusEl = document.getElementById("status"), peek = document.getElementById("peek");
-var now = new Date(), inDec = now.getMonth() === 11, today = inDec ? Math.min(now.getDate(), 24) : 24, peeking = false, current = 0;
+var grid = document.getElementById("grid"), panel = document.getElementById("panel");
+var now = new Date(), inDec = now.getMonth() === 11, today = inDec ? Math.min(now.getDate(), 24) : 24, current = 0;
 var opened = {};
 try { opened = JSON.parse(localStorage.getItem("atlas-opened") || "{}"); } catch (e) {}
 function save() { try { localStorage.setItem("atlas-opened", JSON.stringify(opened)); } catch (e) {} }
@@ -119,9 +117,8 @@ function show(i) {
 }
 function render() {
   grid.innerHTML = "";
-  var count = 0;
   D.forEach(function (d, i) {
-    var day = i + 1, locked = !peeking && day > today, b = document.createElement("button");
+    var day = i + 1, locked = day > today, b = document.createElement("button");
     b.type = "button"; b.disabled = locked;
     b.className = "door " + d[1] + (opened[day] ? " opened" : "") + (i === current ? " current" : "");
     b.setAttribute("aria-label", locked ? "Door " + day + ", opens December " + day : "Door " + day + (opened[day] ? ", " + d[0] : ""));
@@ -129,16 +126,9 @@ function render() {
     var t = document.createElement("span"); t.textContent = locked ? "Dec " + day : (opened[day] ? d[0] : "Open");
     b.append(n, t);
     if (!locked) b.addEventListener("click", function () { show(i); });
-    if (opened[day]) count++;
     grid.appendChild(b);
   });
-  statusEl.textContent = count + " of 24 doors opened";
 }
-peek.addEventListener("click", function () {
-  peeking = !peeking; peek.setAttribute("aria-pressed", peeking);
-  peek.textContent = peeking ? "Lock future doors" : "Peek at every door"; render();
-});
-if (inDec && today < 24) {} else { peek.hidden = true; }
 show(Math.min(today, 24) - 1);
 </script>
 
